@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Asesmen Rekrutmen | Pelita Global Mandiri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* iOS Style Variables */
+        :root {
+            --ios-bg: #f2f2f6;
+            --ios-card-bg: #ffffff;
+            --ios-secondary-bg: #e5e5ea;
+            --ios-blue: #007aff;
+            --ios-green: #34c759;
+            --ios-orange: #ff9500;
+            --ios-red: #ff3b30;
+            --ios-gray: #8e8e93;
+            --ios-light-gray: #f8f9fc;
+            --ios-border: rgba(0, 0, 0, 0.05);
+            --ios-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+            --ios-shadow-lg: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background: var(--ios-bg);
+            font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1c1c1e;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* iOS Card Styles */
+        .ios-card {
+            background: var(--ios-card-bg);
+            border-radius: 20px;
+            box-shadow: var(--ios-shadow);
+            border: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .ios-card-elevated {
+            background: var(--ios-card-bg);
+            border-radius: 24px;
+            box-shadow: var(--ios-shadow-lg);
+        }
+        
+        .ios-card-pressable {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .ios-card-pressable:active {
+            transform: scale(0.98);
+            background: var(--ios-light-gray);
+        }
+        
+        /* iOS Button Styles */
+        .ios-btn-primary {
+            background: var(--ios-blue);
+            border-radius: 14px;
+            padding: 16px 24px;
+            font-weight: 600;
+            font-size: 17px;
+            transition: all 0.2s ease;
+            box-shadow: none;
+            color: white;
+        }
+        
+        .ios-btn-primary:active {
+            transform: scale(0.97);
+            background: #005fc5;
+        }
+        
+        .ios-btn-secondary {
+            background: var(--ios-secondary-bg);
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-weight: 500;
+            color: var(--ios-blue);
+            transition: all 0.2s ease;
+        }
+        
+        .ios-btn-secondary:active {
+            background: #d4d4d9;
+            transform: scale(0.97);
+        }
+        
+        .ios-btn-danger {
+            background: var(--ios-red);
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        /* iOS Input Styles */
+        .ios-input {
+            background: var(--ios-light-gray);
+            border: 1px solid var(--ios-border);
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 17px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        
+        .ios-input:focus {
+            outline: none;
+            border-color: var(--ios-blue);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+        
+        .ios-select {
+            background: var(--ios-light-gray);
+            border: 1px solid var(--ios-border);
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 17px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+        
+        /* iOS Radio Option */
+        .ios-option {
+            background: var(--ios-light-gray);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid var(--ios-border);
+            transition: all 0.2s ease;
+        }
+        
+        .ios-option:active {
+            transform: scale(0.99);
+        }
+        
+        .ios-option input[type="radio"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--ios-blue);
+            margin-right: 12px;
+        }
+        
+        /* Progress Bar iOS Style */
+        .ios-progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 6px;
+            overflow: hidden;
+        }
+        
+        .ios-progress-fill {
+            background: var(--ios-blue);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Timer iOS Style */
+        .ios-timer {
+            background: var(--ios-light-gray);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: 'SF Mono', monospace;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--ios-blue);
+        }
+        
+        .ios-timer-warning {
+            background: #ffe6e5;
+            color: var(--ios-red);
+            animation: pulse-light 1s infinite;
+        }
+        
+        @keyframes pulse-light {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Status Badge */
+        .ios-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .ios-badge-success {
+            background: #e8f5e9;
+            color: var(--ios-green);
+        }
+        
+        .ios-badge-pending {
+            background: #fff3e0;
+            color: var(--ios-orange);
+        }
+        
+        /* Header iOS Style */
+        .ios-header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Card Grid */
+        .ios-grid-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.25s ease;
+            box-shadow: var(--ios-shadow);
+        }
+        
+        .ios-grid-card:active {
+            transform: scale(0.98);
+        }
+        
+        /* Table iOS Style */
+        .ios-table {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .ios-table th {
+            background: var(--ios-light-gray);
+            padding: 14px 12px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--ios-gray);
+        }
+        
+        .ios-table td {
+            padding: 12px;
+            border-bottom: 0.5px solid var(--ios-border);
+        }
+        
+        /* Animation */
+        .fade-in-ios {
+            animation: fadeInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Shortcut hint iOS */
+        .shortcut-hint-ios {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(20px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-family: monospace;
+            z-index: 1000;
+            pointer-events: none;
+            color: white;
+        }
+        
+        .shortcut-hint-ios kbd {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 2px 8px;
+            margin: 0 2px;
+        }
+        
+        /* Safe area support */
+        .safe-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* Scroll behavior */
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        /* Touch feedback */
+        .touch-feedback {
+            transition: all 0.1s ease;
+        }
+        
+        .touch-feedback:active {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+
+    <div class="shortcut-hint-ios hidden" id="shortcutHint">
+        ⌨️ <kbd>←</kbd> <kbd>→</kbd> navigasi | <kbd>Enter</kbd> submit
+    </div>
+
+    <!-- FORM DATA DIRI - iOS Style -->
+    <div id="dataDiriContainer" class="min-h-screen flex items-center justify-center p-4 safe-top safe-bottom">
+        <div class="ios-card-elevated w-full max-w-lg p-6 fade-in-ios" style="padding: 28px;">
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-3">📱</div>
+                <h1 class="text-3xl font-bold" style="font-weight: 700;">Asesmen Rekrutmen</h1>
+                <p class="text-base font-medium mt-1" style="color: var(--ios-blue);">Pelita Global Mandiri</p>
+                <p class="text-sm mt-2" style="color: var(--ios-gray);">DISC + TPA + DASS-42</p>
+            </div>
+            
+            <form id="dataDiriForm" class="space-y-4">
+                <div id="antiCheatMsg" class="bg-red-50 border-l-4 border-red-500 p-3 rounded-xl text-sm hidden">
+                    ⚠️ DevTools terdeteksi! Harap tutup console developer.
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2" style="color: #3a3a3c;">Nama Lengkap <span class="text-red-500">*</span></label>
+                    <input type="text" id="fullName" required placeholder="Ahmad Fauzi" class="ios-input">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium mb-2" style="color: #3a3a3c;">Tempat Lahir</label>
+                        <input type="text" id="birthPlace" placeholder="Jakarta" class="ios-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2" style="color: #3a3a3c;">Tanggal Lahir</label>
+                        <input type="date" id="birthDate" class="ios-input">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2" style="color: #3a3a3c;">Nomor HP / WA <span class="text-red-500">*</span></label>
+                    <input type="tel" id="phoneNumber" required placeholder="0812xxxxxx" class="ios-input">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2" style="color: #3a3a3c;">Posisi yang Dilamar <span class="text-red-500">*</span></label>
+                    <select id="applyPosition" required class="ios-select">
+                        <option value="">Pilih Posisi</option>
+                        <option>Staff Accounting</option>
+                        <option>Staff Finance</option>
+                        <option>IT Support</option>
+                        <option>Marketing Executive</option>
+                        <option>HRD Generalist</option>
+                        <option>Admin GA</option>
+                        <option>Teacher (SD/SMP/TK)</option>
+                        <option>Head of Department</option>
+                        <option>Lainnya (sebutkan)</option>
+                    </select>
+                </div>
+                <div id="otherPositionDiv" class="hidden">
+                    <label class="block text-sm font-medium mb-2" style="color: #3a3a3c;">Sebutkan Posisi</label>
+                    <input type="text" id="otherPosition" placeholder="Contoh: Business Development" class="ios-input">
+                </div>
+                <button type="submit" class="ios-btn-primary w-full font-semibold">
+                    🚀 Mulai Asesmen
+                </button>
+            </form>
+            <div class="text-center mt-5 text-xs" style="color: var(--ios-gray);">
+                Data akan digunakan untuk keperluan rekrutmen dan evaluasi
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD - iOS Style -->
+    <div id="mainDashboard" class="hidden min-h-screen p-4 safe-top safe-bottom">
+        <div class="max-w-6xl mx-auto">
+            <div class="ios-header sticky top-0 z-10 bg-white/95 backdrop-blur-xl rounded-2xl p-5 mb-5 shadow-sm">
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold">Halo, <span id="userFullName"></span></h2>
+                        <p class="text-sm mt-1" style="color: var(--ios-gray);">Selesaikan 3 asesmen berikut</p>
+                        <p class="text-xs mt-1" style="color: var(--ios-blue);">📌 <span id="userPosition"></span></p>
+                    </div>
+                    <button id="logoutBtn" class="ios-btn-secondary text-sm">Keluar</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="ios-grid-card cursor-pointer touch-feedback" id="cardDisc">
+                    <div class="text-5xl mb-3">⚡</div>
+                    <h3 class="text-xl font-bold">Tes DISC</h3>
+                    <p class="text-xs mt-1" style="color: var(--ios-gray);">24 soal • 15 menit</p>
+                    <div class="mt-3" id="discStatus">
+                        <span class="ios-badge ios-badge-pending">⏳ Belum</span>
+                    </div>
+                </div>
+                <div class="ios-grid-card cursor-pointer touch-feedback" id="cardTpa">
+                    <div class="text-5xl mb-3">🧠</div>
+                    <h3 class="text-xl font-bold">Tes TPA</h3>
+                    <p class="text-xs mt-1" style="color: var(--ios-gray);">30 soal • 20 menit</p>
+                    <div class="mt-3" id="tpaStatus">
+                        <span class="ios-badge ios-badge-pending">⏳ Belum</span>
+                    </div>
+                </div>
+                <div class="ios-grid-card cursor-pointer touch-feedback" id="cardDass">
+                    <div class="text-5xl mb-3">🌿</div>
+                    <h3 class="text-xl font-bold">DASS-42</h3>
+                    <p class="text-xs mt-1" style="color: var(--ios-gray);">21 soal • 10 menit</p>
+                    <div class="mt-3" id="dassStatus">
+                        <span class="ios-badge ios-badge-pending">⏳ Belum</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center text-xs" style="color: var(--ios-gray);">
+                ⚡ Selesaikan semua tes untuk melengkapi berkas rekrutmen
+            </div>
+            <div id="adminPanelLink" class="mt-6 text-center hidden">
+                <button id="gotoAdminBtn" class="ios-btn-primary px-6 py-3 text-sm">👑 Dashboard Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEST CONTAINER - iOS Style -->
+    <div id="testContainer" class="hidden min-h-screen p-4 safe-top safe-bottom">
+        <div class="max-w-4xl mx-auto">
+            <div class="ios-header bg-white/95 backdrop-blur-xl rounded-2xl p-4 mb-4 flex justify-between items-center">
+                <h2 id="testTitle" class="text-xl font-bold flex-1"></h2>
+                <div class="flex gap-2">
+                    <div id="timerArea" class="ios-timer hidden">⏱️ 20:00</div>
+                    <button id="exitTestBtn" class="ios-btn-secondary px-4 py-2 text-sm">✕ Keluar</button>
+                </div>
+            </div>
+            <div id="testContentArea" class="ios-card-elevated p-6 rounded-2xl fade-in-ios"></div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD - iOS Style -->
+    <div id="adminDashboardPanel" class="hidden min-h-screen p-4 safe-top safe-bottom">
+        <div class="max-w-7xl mx-auto ios-card-elevated p-6">
+            <div class="flex flex-wrap justify-between items-center mb-6 gap-3">
+                <h2 class="text-2xl font-bold">📊 Admin Dashboard</h2>
+                <button id="adminLogoutBtn" class="ios-btn-danger px-5 py-2 text-sm">Keluar Admin</button>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                <div class="ios-card p-4 text-center">
+                    <div id="statUsers" class="text-4xl font-bold" style="color: var(--ios-blue);">0</div>
+                    <div class="text-sm" style="color: var(--ios-gray);">Total Peserta</div>
+                </div>
+                <div class="ios-card p-4 text-center">
+                    <div id="statDiscDone" class="text-4xl font-bold" style="color: var(--ios-green);">0</div>
+                    <div class="text-sm" style="color: var(--ios-gray);">Selesai DISC</div>
+                </div>
+                <div class="ios-card p-4 text-center">
+                    <div id="statTpaDone" class="text-4xl font-bold" style="color: var(--ios-orange);">0</div>
+                    <div class="text-sm" style="color: var(--ios-gray);">Selesai TPA</div>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm ios-table">
+                    <thead>
+                        <tr>
+                            <th>Nama</th><th>Tgl Lahir</th><th>HP</th><th>Posisi</th><th>DISC</th><th>TPA</th><th>DASS</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+            <button id="exportCsvAdminBtn" class="ios-btn-primary w-full mt-5 py-3">📎 Export CSV</button>
+        </div>
+    </div>
+
+    <script>
+        // ======================= KONFIGURASI =======================
+        const CONFIG = {
+            ADMIN_USERNAME: "admin_pelita",
+            ADMIN_PASSWORD_HASH: "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+            GOOGLE_SHEET_URL: 'https://script.google.com/macros/s/AKfycbxrYFpR4Id9WByCpQEX9wiCmVU6AjCnXwqz63GMz13vbSklkD5TE18IBYQg1kJsmUgebQ/exec'
+        };
+        
+        // ======================= SOAL TPA LENGKAP 30 SOAL =======================
+        const tpaQuestions = [
+            { text: "Sinonim dari kata 'ADAPTASI' adalah...", options: ["Penyesuaian", "Perubahan", "Perbedaan", "Persamaan"], correct: 0 },
+            { text: "Sinonim dari kata 'INTEGRASI' adalah...", options: ["Perpecahan", "Penyatuan", "Pemisahan", "Perbedaan"], correct: 1 },
+            { text: "Antonim dari kata 'MAJU' adalah...", options: ["Mundur", "Cepat", "Lambat", "Meningkat"], correct: 0 },
+            { text: "Antonim dari kata 'OPTIMIS' adalah...", options: ["Pesimis", "Realistis", "Idealis", "Praktis"], correct: 0 },
+            { text: "PILOT : PESAWAT = NAHKODA : ...", options: ["Kapal", "Laut", "Pelabuhan", "Kompas"], correct: 0 },
+            { text: "MATA : MELIHAT = TELINGA : ...", options: ["Suara", "Mendengar", "Musik", "Berbicara"], correct: 1 },
+            { text: "Jika semua burung bisa terbang, dan elang adalah burung, maka...", options: ["Elang tidak bisa terbang", "Elang bisa terbang", "Elang bukan burung", "Tidak dapat disimpulkan"], correct: 1 },
+            { text: "Sinonim dari kata 'KOMPREHENSIF' adalah...", options: ["Terbatas", "Menyeluruh", "Sebagian", "Singkat"], correct: 1 },
+            { text: "Antonim dari kata 'FLEKSIBEL' adalah...", options: ["Kaku", "Lentur", "Mudah", "Adaptif"], correct: 0 },
+            { text: "BUKU : PERPUSTAKAAN = OBAT : ...", options: ["Rumah Sakit", "Apotek", "Dokter", "Pasien"], correct: 1 },
+            { text: "25 + 37 = ...", options: ["52", "62", "72", "82"], correct: 1 },
+            { text: "144 ÷ 12 = ...", options: ["10", "11", "12", "13"], correct: 2 },
+            { text: "2, 4, 8, 16, ... Angka selanjutnya adalah?", options: ["24", "28", "32", "36"], correct: 2 },
+            { text: "1, 4, 9, 16, 25, ... Angka selanjutnya?", options: ["30", "35", "36", "49"], correct: 2 },
+            { text: "3, 6, 12, 24, ... Angka selanjutnya?", options: ["36", "42", "48", "54"], correct: 2 },
+            { text: "20% dari 250 = ...", options: ["40", "50", "60", "70"], correct: 1 },
+            { text: "3² + 4² = ...", options: ["25", "49", "64", "81"], correct: 0 },
+            { text: "Jika 2 + 3 = 10, 3 + 4 = 21, maka 4 + 5 = ...", options: ["36", "40", "45", "50"], correct: 0 },
+            { text: "√144 + √81 = ...", options: ["15", "18", "21", "24"], correct: 2 },
+            { text: "100, 90, 81, 73, ... Angka selanjutnya?", options: ["64", "66", "68", "70"], correct: 1 },
+            { text: "Semua kucing adalah mamalia. Garfield adalah kucing. Kesimpulan: Garfield adalah...", options: ["Reptil", "Mamalia", "Burung", "Ikan"], correct: 1 },
+            { text: "Jika hujan, maka jalan basah. Hari ini hujan. Kesimpulan: Jalan...", options: ["Kering", "Basah", "Kotor", "Licin"], correct: 1 },
+            { text: "Semua dokter adalah sarjana. Beberapa sarjana adalah peneliti. Kesimpulan yang benar?", options: ["Semua dokter peneliti", "Beberapa dokter mungkin peneliti", "Tidak ada dokter peneliti", "Semua peneliti dokter"], correct: 1 },
+            { text: "Jika A > B dan B > C, maka...", options: ["A = C", "A < C", "A > C", "Tidak bisa disimpulkan"], correct: 2 },
+            { text: "Pola: ○●○●○● ... Simbol selanjutnya adalah?", options: ["○", "●", "○●", "●○"], correct: 0 },
+            { text: "Pola: A1B2C3D4 ... Kombinasi selanjutnya?", options: ["E5", "F6", "E4", "D5"], correct: 0 },
+            { text: "Semua mahasiswa rajin belajar. Andi adalah mahasiswa. Kesimpulan: Andi...", options: ["Malas", "Rajin", "Kadang belajar", "Tidak suka belajar"], correct: 1 },
+            { text: "Tidak ada ikan yang hidup di darat. Hiu adalah ikan. Kesimpulan: Hiu...", options: ["Hidup di darat", "Tidak hidup di darat", "Bisa hidup di darat", "Tidak dapat disimpulkan"], correct: 1 },
+            { text: "Semua yang logis dapat dipahami. Beberapa hal yang dapat dipahami rumit. Kesimpulan?", options: ["Semua logis rumit", "Beberapa logis mungkin rumit", "Tidak ada logis rumit", "Semua rumit logis"], correct: 1 },
+            { text: "Pola: 1, 1, 2, 3, 5, 8, ... Angka selanjutnya?", options: ["11", "13", "15", "17"], correct: 1 }
+        ];
+
+        // ======================= SOAL DISC LENGKAP 24 SOAL =======================
+        const discQuestions = [
+            ["Gampangan, Mudah Setuju","Percaya, Mudah percaya pada orang","Petualang, Mengambil resiko","Toleran, Menghormati"],
+            ["Hasil adalah penting","Lakukan dengan benar, Akurasi penting","Dibuat menyenangkan","Mari kerjakan bersama"],
+            ["Pendidikan, Kebudayaan","Prestasi, Ganjaran","Keselamatan, Keamanan","Sosial, Perkumpulan kelompok"],
+            ["Lembut suara, Pendiam","Optimistik, Visioner","Pusat perhatian, Suka gaul","Pendamai, Membawa harmoni"],
+            ["Akan berjalan terus tanpa kontrol diri","Akan membeli sesuai dorongan hati","Akan menunggu, Tanpa tekanan","Akan mengusahakan yang kuinginkan"],
+            ["Memimpin, Pendekatan langsung","Suka bergaul, Antusias","Dapat diramal, Konsisten","Waspada, Hati-hati"],
+            ["Menyemangati orang","Berusaha sempurna","Bagian dari kelompok","Ingin membuat tujuan"],
+            ["Ramah, Mudah bergabung","Unik, Bosan rutinitas","Aktif mengubah sesuatu","Ingin hal-hal yang pasti"],
+            ["Tidak mudah dikalahkan","Kerjakan sesuai perintah, Ikut pimpinan","Mudah terangsang, Riang","Ingin segala teratur, Rapi"],
+            ["Menjadi frustasi","Menyimpan perasaan saya","Menceritakan sisi saya","Siap beroposisi"],
+            ["Non-konfrontasi, Menyerah","Dipenuhi hal detail","Perubahan pada menit terakhir","Menuntut, Kasar"],
+            ["Saya akan pimpin mereka","Saya akan melaksanakan","Saya akan meyakinkan mereka","Saya dapatkan fakta"],
+            ["Hidup, Suka bicara","Gerak cepat, Tekun","Usaha menjaga keseimbangan","Usaha mengikuti aturan"],
+            ["Ingin kemajuan","Puas dengan segalanya","Terbuka memperlihatkan perasaan","Rendah hati, Sederhana"],
+            ["Memikirkan orang dahulu","Kompetitif, Suka tantangan","Optimis, Positif","Pemikir Logis, Sistematik"],
+            ["Kelola waktu secara efisien","Sering terburu-buru, Merasa tertekan","Masalah sosial itu penting","Suka selesaikan apa yang saya mulai"],
+            ["Tenang, Pendiam","Bahagia, Tanpa beban","Menyenangkan, Baik hati","Tak gentar, Berani"],
+            ["Menyenangkan orang, Mudah setuju","Tertawa lepas, Hidup","Berani, Tak gentar","Tenang, Pendiam"],
+            ["Tolak perubahan mendadak","Cenderung janji berlebihan","Tarik diri di tengah tekanan","Tidak takut bertempur"],
+            ["Menggunakan waktu berkualitas dengan teman","Rencanakan masa depan, Bersiap","Bepergian demi petualangan baru","Menerima ganjaran atas tujuan yang dicapai"],
+            ["Ingin otoritas lebih","Ingin kesempatan baru","Menghindari konflik","Ingin petunjuk yang jelas"],
+            ["Penyemangat yang baik","Pendengar yang baik","Penganalisa yang baik","Delegator yang baik"],
+            ["Aturan perlu dipertanyakan","Aturan membuat adil","Aturan membuat bosan","Aturan membuat aman"],
+            ["Dapat diandalkan, Dapat dipercaya","Kreatif, Unik","Garis dasar, Orientasi hasil","Jalankan standar yang tinggi, Akurat"]
+        ];
+        const discMapping = ['D','I','S','C'];
+        
+        // ======================= SOAL DASS LENGKAP 21 SOAL =======================
+        const dassQuestions = [
+            "Saya merasa tidak memiliki harapan.", "Saya merasa panik tanpa alasan.", "Saya mudah tersinggung.",
+            "Saya merasa hidup tidak berarti.", "Saya sulit tidur karena cemas.", "Saya merasa kewalahan.",
+            "Saya tidak tertarik melakukan apapun.", "Saya merasa otot tegang.", "Saya kesulitan berkonsentrasi.",
+            "Saya merasa tidak berharga.", "Saya mengalami jantung berdebar.", "Saya merasa terlalu banyak tanggung jawab.",
+            "Saya merasa sedih.", "Saya merasa gelisah.", "Saya sulit rileks.",
+            "Saya merasa panik.", "Saya merasa tidak dapat mengontrol hal-hal.", "Saya merasa mudah marah.",
+            "Saya merasa hidup menyedihkan.", "Saya merasa takut tanpa sebab.", "Saya merasa tertekan."
+        ];
+
+        // ======================= DATA GLOBAL =======================
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('rekrutmenUsers') || '[]');
+        let discResults = JSON.parse(localStorage.getItem('discResultsAll') || '[]');
+        let tpaResults = JSON.parse(localStorage.getItem('tpaResultsAll') || '[]');
+        let dassResults = JSON.parse(localStorage.getItem('dassResultsAll') || '[]');
+
+        let activeTestType = null;
+        let discAnswers = [], discCurrent = 0;
+        let tpaAnswers = [], tpaCurrent = 0;
+        let dassAnswers = [], dassCurrent = 0;
+        let timerInterval = null, timeLeftSec = 0;
+
+        function persistAll() {
+            localStorage.setItem('rekrutmenUsers', JSON.stringify(users));
+            localStorage.setItem('discResultsAll', JSON.stringify(discResults));
+            localStorage.setItem('tpaResultsAll', JSON.stringify(tpaResults));
+            localStorage.setItem('dassResultsAll', JSON.stringify(dassResults));
+        }
+
+        // Admin default
+        if(!users.find(u=>u.username === 'admin_pelita')) {
+            users.push({
+                id: 'admin1',
+                name: 'Administrator',
+                username: 'admin_pelita',
+                password: 'admin123',
+                isAdmin: true,
+                phone: '-',
+                position: 'Admin',
+                testProgress: {disc:false, tpa:false, dass:false}
+            });
+            persistAll();
+        }
+
+        // Keyboard navigation
+        function handleKeyNavigation(e) {
+            if (!activeTestType) return;
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (activeTestType === 'disc' && discCurrent > 0) {
+                    saveDiscCurrent(); discCurrent--; loadDiscQuestion();
+                } else if (activeTestType === 'tpa' && tpaCurrent > 0) {
+                    saveTpaCurrent(); tpaCurrent--; loadTpaQuestion();
+                } else if (activeTestType === 'dass' && dassCurrent > 0) {
+                    saveDassCurrent(); dassCurrent--; loadDassQuestion();
+                }
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (activeTestType === 'disc') {
+                    saveDiscCurrent();
+                    if (discCurrent < 23) { discCurrent++; loadDiscQuestion(); }
+                    else submitDisc(false);
+                } else if (activeTestType === 'tpa') {
+                    saveTpaCurrent();
+                    if (tpaCurrent < 29) { tpaCurrent++; loadTpaQuestion(); }
+                    else submitTpa(false);
+                } else if (activeTestType === 'dass') {
+                    saveDassCurrent();
+                    if (dassCurrent < 20) { dassCurrent++; loadDassQuestion(); }
+                    else submitDass(false);
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (activeTestType === 'disc') { saveDiscCurrent(); if(discCurrent === 23) submitDisc(false); }
+                else if (activeTestType === 'tpa') { saveTpaCurrent(); if(tpaCurrent === 29) submitTpa(false); }
+                else if (activeTestType === 'dass') { saveDassCurrent(); if(dassCurrent === 20) submitDass(false); }
+            }
+        }
+
+        function startTimerForTest(durationSeconds) {
+            if(timerInterval) clearInterval(timerInterval);
+            timeLeftSec = durationSeconds;
+            const timerDiv = document.getElementById('timerArea');
+            timerDiv.classList.remove('hidden');
+            timerInterval = setInterval(() => {
+                if (timeLeftSec <= 0) {
+                    clearInterval(timerInterval);
+                    forceSubmitTestDueToTimeout();
+                } else {
+                    timeLeftSec--;
+                    let m = Math.floor(timeLeftSec / 60);
+                    let s = timeLeftSec % 60;
+                    timerDiv.innerHTML = `⏱️ ${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                    if (timeLeftSec <= 60) timerDiv.classList.add('ios-timer-warning');
+                    else timerDiv.classList.remove('ios-timer-warning');
+                }
+            }, 1000);
+        }
+
+        function stopTimer() { if(timerInterval) {clearInterval(timerInterval); timerInterval=null;} }
+
+        function forceSubmitTestDueToTimeout() {
+            if (!activeTestType) return;
+            if (activeTestType === 'disc') { alert("⏰ Waktu 15 menit DISC telah habis!"); submitDisc(true); }
+            else if (activeTestType === 'tpa') { alert("⏰ Waktu 20 menit TPA telah habis!"); submitTpa(true); }
+            else if (activeTestType === 'dass') { alert("⏰ Waktu 10 menit DASS telah habis!"); submitDass(true); }
+        }
+
+        function startTest(type) {
+            if(activeTestType) return;
+            if((type==='disc' && currentUser.testProgress.disc) ||
+               (type==='tpa' && currentUser.testProgress.tpa) ||
+               (type==='dass' && currentUser.testProgress.dass)) {
+                alert("Anda sudah menyelesaikan tes ini!");
+                return;
+            }
+            activeTestType = type;
+            updateShortcutHint(true);
+            if(type==='disc') {
+                discAnswers = new Array(24).fill(null); discCurrent=0;
+                loadDiscQuestion();
+                startTimerForTest(15 * 60);
+            } else if(type==='tpa') {
+                tpaAnswers = new Array(30).fill(null); tpaCurrent=0;
+                startTimerForTest(20 * 60);
+                loadTpaQuestion();
+            } else if(type==='dass') {
+                dassAnswers = new Array(21).fill(null); dassCurrent=0;
+                startTimerForTest(10 * 60);
+                loadDassQuestion();
+            }
+            document.getElementById('mainDashboard').classList.add('hidden');
+            document.getElementById('testContainer').classList.remove('hidden');
+        }
+
+        function submitDisc(isTimeout = false) {
+            if (!isTimeout) {
+                for(let i=0;i<24;i++) if(!discAnswers[i]){alert(`Jawab pertanyaan ${i+1} dulu (pilih PALING dan KURANG)`); discCurrent=i; loadDiscQuestion(); return;}
+            } else {
+                for(let i=0;i<24;i++) if(!discAnswers[i]) discAnswers[i] = {most:0, least:1};
+            }
+            let scores={D:0,I:0,S:0,C:0};
+            discAnswers.forEach(a=>{ if(a) { scores[discMapping[a.most]]+=2; scores[discMapping[a.least]]-=1; } });
+            let minV=Math.min(...Object.values(scores)); if(minV<0) Object.keys(scores).forEach(k=>scores[k]+=Math.abs(minV));
+            let primary=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
+            discResults.push({userId:currentUser.id, userName:currentUser.name, primaryType:primary, completedAt:new Date().toISOString()});
+            currentUser.testProgress.disc=true; persistAll();
+            alert(`✅ Tes DISC selesai.`);
+            finishTest();
+        }
+        
+        function submitTpa(isTimeout = false) {
+            if (!isTimeout) {
+                for(let i=0;i<30;i++) if(tpaAnswers[i]===null){alert(`Jawab soal ${i+1} dulu`); tpaCurrent=i; loadTpaQuestion(); return;}
+            }
+            let benar=0; 
+            tpaAnswers.forEach((ans,i)=>{ if(ans!==null && ans===tpaQuestions[i].correct) benar++; });
+            tpaResults.push({userId:currentUser.id, userName:currentUser.name, score:benar, completedAt:new Date().toISOString()});
+            currentUser.testProgress.tpa=true; persistAll();
+            alert(`✅ Tes Potensi Akademik selesai.`);
+            finishTest();
+        }
+        
+        function submitDass(isTimeout = false) {
+            if (!isTimeout) {
+                for(let i=0;i<21;i++) if(dassAnswers[i]===null){alert(`Jawab pertanyaan ${i+1}`); dassCurrent=i; loadDassQuestion(); return;}
+            } else {
+                for(let i=0;i<21;i++) if(dassAnswers[i]===null) dassAnswers[i]=0;
+            }
+            let mapScore = (val) => (val === 0 ? 0.1 : val);
+            let depression = dassAnswers.slice(0,7).reduce((a,b)=>a + mapScore(b), 0);
+            let anxiety = dassAnswers.slice(7,14).reduce((a,b)=>a + mapScore(b), 0);
+            let stress = dassAnswers.slice(14,21).reduce((a,b)=>a + mapScore(b), 0);
+            
+            dassResults.push({
+                userId:currentUser.id, 
+                userName:currentUser.name, 
+                depression: depression, 
+                anxiety: anxiety, 
+                stress: stress, 
+                completedAt:new Date().toISOString()
+            });
+            currentUser.testProgress.dass=true; persistAll();
+            
+            alert(`✅ Tes DASS selesai.`);
+            finishTest();
+        }
+        
+        function finishTest(){
+            stopTimer(); activeTestType=null;
+            updateShortcutHint(false);
+            document.getElementById('testContainer').classList.add('hidden');
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            renderDashboard();
+            if (currentUser.testProgress?.disc && currentUser.testProgress?.tpa && currentUser.testProgress?.dass) {
+                sendAllResultsToSheet();
+            }
+        }
+
+        function loadDiscQuestion() {
+            let qData = discQuestions[discCurrent];
+            let percent = ((discCurrent+1)/24)*100;
+            let html = `
+                <div class="mb-6">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span class="font-semibold">Pertanyaan ${discCurrent+1}/24</span>
+                        <span style="color: var(--ios-gray);">${Math.round(percent)}%</span>
+                    </div>
+                    <div class="ios-progress-bar">
+                        <div class="ios-progress-fill" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+                <p class="text-base font-medium mb-4">Pilih satu yang PALING menggambarkan Anda dan satu yang PALING TIDAK:</p>
+                <div class="space-y-3">
+            `;
+            qData.forEach((opt,idx)=>{
+                html += `
+                    <div class="ios-option">
+                        <div class="font-medium mb-2">${opt}</div>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 touch-feedback">
+                                <input type="radio" name="most_${discCurrent}" value="${idx}"> 
+                                <span style="color: var(--ios-green); font-size: 14px;">✓ Paling Sesuai</span>
+                            </label>
+                            <label class="flex items-center gap-2 touch-feedback">
+                                <input type="radio" name="least_${discCurrent}" value="${idx}"> 
+                                <span style="color: var(--ios-red); font-size: 14px;">✗ Paling Tidak</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `
+                </div>
+                <div class="flex justify-between gap-3 mt-6">
+                    <button id="discPrevBtn" class="ios-btn-secondary flex-1 ${discCurrent===0?'opacity-50':''}" ${discCurrent===0?'disabled':''}>◀ Sebelumnya</button>
+                    <button id="discNextBtn" class="ios-btn-primary flex-1">${discCurrent===23?'Selesai ✓':'Selanjutnya ▶'}</button>
+                </div>
+            `;
+            document.getElementById('testTitle').innerHTML = 'Tes DISC • 15 menit';
+            document.getElementById('testContentArea').innerHTML = html;
+            if(discAnswers[discCurrent]){ 
+                let a=discAnswers[discCurrent];
+                let mr = document.querySelector(`input[name="most_${discCurrent}"][value="${a.most}"]`);
+                let lr = document.querySelector(`input[name="least_${discCurrent}"][value="${a.least}"]`);
+                if(mr) mr.checked=true; if(lr) lr.checked=true;
+            }
+            document.getElementById('discPrevBtn')?.addEventListener('click',()=>{saveDiscCurrent(); if(discCurrent>0){discCurrent--; loadDiscQuestion();}});
+            document.getElementById('discNextBtn')?.addEventListener('click',()=>{saveDiscCurrent(); if(discCurrent<23){discCurrent++; loadDiscQuestion();} else submitDisc(false);});
+        }
+        
+        function saveDiscCurrent(){ 
+            let most=document.querySelector(`input[name="most_${discCurrent}"]:checked`); 
+            let least=document.querySelector(`input[name="least_${discCurrent}"]:checked`); 
+            if(most && least && most.value!==least.value) discAnswers[discCurrent]={most:parseInt(most.value), least:parseInt(least.value)}; 
+        }
+        
+        function loadTpaQuestion() {
+            let q = tpaQuestions[tpaCurrent];
+            let percent = ((tpaCurrent+1)/30)*100;
+            let html = `
+                <div class="mb-6">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span class="font-semibold">Soal ${tpaCurrent+1}/30</span>
+                        <span style="color: var(--ios-gray);">${Math.round(percent)}%</span>
+                    </div>
+                    <div class="ios-progress-bar">
+                        <div class="ios-progress-fill" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+                <div class="text-lg font-medium mb-5">${q.text}</div>
+                <div class="space-y-3">
+            `;
+            q.options.forEach((opt,idx)=>{
+                html += `
+                    <label class="ios-option flex items-center gap-3 cursor-pointer touch-feedback">
+                        <input type="radio" name="tpaOpt" value="${idx}" ${tpaAnswers[tpaCurrent]===idx?'checked':''}>
+                        <span>${opt}</span>
+                    </label>
+                `;
+            });
+            html += `
+                </div>
+                <div class="flex justify-between gap-3 mt-6">
+                    <button id="tpaPrev" class="ios-btn-secondary flex-1 ${tpaCurrent===0?'opacity-50':''}" ${tpaCurrent===0?'disabled':''}>◀ Sebelumnya</button>
+                    <button id="tpaNext" class="ios-btn-primary flex-1">${tpaCurrent===29?'Selesai ✓':'Selanjutnya ▶'}</button>
+                </div>
+            `;
+            document.getElementById('testTitle').innerHTML = 'Tes Potensi Akademik • 20 menit';
+            document.getElementById('testContentArea').innerHTML = html;
+            document.getElementById('tpaPrev')?.addEventListener('click',()=>{saveTpaCurrent(); if(tpaCurrent>0){tpaCurrent--; loadTpaQuestion();}});
+            document.getElementById('tpaNext')?.addEventListener('click',()=>{saveTpaCurrent(); if(tpaCurrent<29){tpaCurrent++; loadTpaQuestion();} else submitTpa(false);});
+        }
+        
+        function saveTpaCurrent(){ let sel=document.querySelector('input[name="tpaOpt"]:checked'); if(sel) tpaAnswers[tpaCurrent]=parseInt(sel.value); }
+        
+        function loadDassQuestion() {
+            let q = dassQuestions[dassCurrent];
+            let percent = ((dassCurrent+1)/21)*100;
+            let html = `
+                <div class="mb-6">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span class="font-semibold">Pertanyaan ${dassCurrent+1}/21</span>
+                        <span style="color: var(--ios-gray);">${Math.round(percent)}%</span>
+                    </div>
+                    <div class="ios-progress-bar">
+                        <div class="ios-progress-fill" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+                <div class="text-lg font-medium mb-5">${q}</div>
+                <div class="space-y-3">
+            `;
+            let opts = ['Tidak pernah', 'Kadang-kadang', 'Sering', 'Sangat sering'];
+            opts.forEach((val,idx)=>{
+                html += `
+                    <label class="ios-option flex items-center gap-3 cursor-pointer touch-feedback">
+                        <input type="radio" name="dassOpt" value="${idx}" ${dassAnswers[dassCurrent]===idx?'checked':''}>
+                        <span>${val}</span>
+                    </label>
+                `;
+            });
+            html += `
+                </div>
+                <div class="flex justify-between gap-3 mt-6">
+                    <button id="dassPrev" class="ios-btn-secondary flex-1 ${dassCurrent===0?'opacity-50':''}" ${dassCurrent===0?'disabled':''}>◀ Sebelumnya</button>
+                    <button id="dassNext" class="ios-btn-primary flex-1">${dassCurrent===20?'Selesai ✓':'Selanjutnya ▶'}</button>
+                </div>
+            `;
+            document.getElementById('testTitle').innerHTML = 'DASS-42 • 10 menit';
+            document.getElementById('testContentArea').innerHTML = html;
+            document.getElementById('dassPrev')?.addEventListener('click',()=>{saveDassCurrent(); if(dassCurrent>0){dassCurrent--; loadDassQuestion();}});
+            document.getElementById('dassNext')?.addEventListener('click',()=>{saveDassCurrent(); if(dassCurrent<20){dassCurrent++; loadDassQuestion();} else submitDass(false);});
+        }
+        
+        function saveDassCurrent(){ let sel=document.querySelector('input[name="dassOpt"]:checked'); if(sel) dassAnswers[dassCurrent]=parseInt(sel.value); }
+        
+        function renderDashboard() {
+            if(!currentUser) return;
+            document.getElementById('userFullName').innerText = currentUser.name;
+            document.getElementById('userPosition').innerText = currentUser.position;
+            const prog = currentUser.testProgress || {disc:false, tpa:false, dass:false};
+            
+            const updateBadge = (id, isDone) => {
+                const el = document.getElementById(id);
+                if(el) el.innerHTML = isDone ? '<span class="ios-badge ios-badge-success">✅ Selesai</span>' : '<span class="ios-badge ios-badge-pending">⏳ Belum</span>';
+            };
+            updateBadge('discStatus', prog.disc);
+            updateBadge('tpaStatus', prog.tpa);
+            updateBadge('dassStatus', prog.dass);
+            
+            if(currentUser.isAdmin) document.getElementById('adminPanelLink').classList.remove('hidden');
+            else document.getElementById('adminPanelLink').classList.add('hidden');
+        }
+        
+        async function sendToGoogleSheet(data) {
+            try {
+                await fetch(CONFIG.GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                console.log('✅ Data terkirim');
+            } catch (error) {
+                console.error('❌ Error:', error);
+            }
+        }
+        
+        async function sendAllResultsToSheet() {
+            if (!currentUser) return;
+            const discRes = discResults.find(r => r.userId === currentUser.id);
+            const tpaRes = tpaResults.find(r => r.userId === currentUser.id);
+            const dassRes = dassResults.find(r => r.userId === currentUser.id);
+            const allData = {
+                nama: currentUser.name,
+                tempat_lahir: currentUser.birthPlace || '-',
+                tanggal_lahir: currentUser.birthDate || '-',
+                no_hp: currentUser.phone,
+                posisi_dilamar: currentUser.position,
+                disc_hasil: discRes?.primaryType || 'Belum',
+                tpa_skor: tpaRes ? `${tpaRes.score}/30` : 'Belum',
+                dass_depresi: dassRes?.depression || 0,
+                dass_kecemasan: dassRes?.anxiety || 0,
+                dass_stres: dassRes?.stress || 0,
+                status_disc: currentUser.testProgress?.disc ? 'Selesai' : 'Belum',
+                status_tpa: currentUser.testProgress?.tpa ? 'Selesai' : 'Belum',
+                status_dass: currentUser.testProgress?.dass ? 'Selesai' : 'Belum',
+                timestamp: new Date().toLocaleString('id-ID')
+            };
+            await sendToGoogleSheet(allData);
+        }
+        
+        function renderAdminDashboard() {
+            document.getElementById('adminDashboardPanel').classList.remove('hidden');
+            document.getElementById('mainDashboard').classList.add('hidden');
+            let allUsers = users.filter(u=>!u.isAdmin);
+            document.getElementById('statUsers').innerText = allUsers.length;
+            let discDone = discResults.filter(r=>allUsers.some(u=>u.id===r.userId)).length;
+            let tpaDone = tpaResults.length;
+            document.getElementById('statDiscDone').innerText = discDone;
+            document.getElementById('statTpaDone').innerText = tpaDone;
+            let tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML='';
+            allUsers.forEach(u=>{
+                let discRes = discResults.find(r=>r.userId===u.id);
+                let tpaRes = tpaResults.find(r=>r.userId===u.id);
+                let dassRes = dassResults.find(r=>r.userId===u.id);
+                tbody.innerHTML += `<tr><td class="p-2 font-medium">${u.name}</td><td class="p-2">${u.birthDate || '-'}</td><td class="p-2">${u.phone}</td><td class="p-2">${u.position}</td><td class="p-2 font-bold">${discRes?.primaryType||'-'}</td><td class="p-2">${tpaRes?`${tpaRes.score}/30`:'-'}</td><td class="p-2">${dassRes?`${dassRes.depression.toFixed(1)}/${dassRes.anxiety.toFixed(1)}/${dassRes.stress.toFixed(1)}`:'-'}</td><td class="p-2">${(discRes?'✅':'⬜')}${(tpaRes?'✅':'⬜')}${(dassRes?'✅':'⬜')}</td></tr>`;
+            });
+        }
+        
+        function exportAdminCSV(){
+            let rows=[["Nama","Tgl Lahir","HP","Posisi","DISC","TPA/30","DASS(D/A/S)"]];
+            users.filter(u=>!u.isAdmin).forEach(u=>{
+                let disc=discResults.find(r=>r.userId===u.id)?.primaryType||'-';
+                let tpa=tpaResults.find(r=>r.userId===u.id)?.score||'-';
+                let dass=dassResults.find(r=>r.userId===u.id);
+                rows.push([u.name, u.birthDate||'-', u.phone, u.position, disc, tpa, dass?`${dass.depression.toFixed(1)}/${dass.anxiety.toFixed(1)}/${dass.stress.toFixed(1)}`:'-']);
+            });
+            let csv=rows.map(r=>r.join(",")).join("\n");
+            let blob=new Blob(["\uFEFF"+csv],{type:"text/csv"}); 
+            let a=document.createElement('a'); 
+            a.href=URL.createObjectURL(blob); 
+            a.download="laporan_rekrutmen.csv"; 
+            a.click();
+        }
+        
+        function updateShortcutHint(show) { 
+            const hint = document.getElementById('shortcutHint'); 
+            if (show) hint.classList.remove('hidden'); 
+            else hint.classList.add('hidden'); 
+        }
+        
+        // Anti-cheat sederhana
+        function detectDevTools() {
+            const element = new Image();
+            Object.defineProperty(element, 'id', {
+                get: function() {
+                    document.getElementById('antiCheatMsg').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('antiCheatMsg').style.display = 'none';
+                    }, 5000);
+                    return '';
+                }
+            });
+            console.log(element);
+        }
+        
+        // Prevent copy paste during test
+        document.addEventListener('copy', function(e) {
+            if (activeTestType) { e.preventDefault(); alert('Copy tidak diizinkan selama tes'); return false; }
+        });
+        document.addEventListener('paste', function(e) {
+            if (activeTestType) { e.preventDefault(); alert('Paste tidak diizinkan selama tes'); return false; }
+        });
+        document.addEventListener('contextmenu', function(e) {
+            if (activeTestType) { e.preventDefault(); return false; }
+        });
+        
+        // ======================= EVENT LISTENERS =======================
+        document.getElementById('dataDiriForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            let name = document.getElementById('fullName').value.trim();
+            let birthPlace = document.getElementById('birthPlace').value.trim();
+            let birthDate = document.getElementById('birthDate').value;
+            let phone = document.getElementById('phoneNumber').value.trim();
+            let positionSelect = document.getElementById('applyPosition').value;
+            let otherPos = document.getElementById('otherPosition').value.trim();
+            let finalPosition = positionSelect;
+            if(positionSelect === 'Lainnya (sebutkan)' && otherPos) finalPosition = otherPos;
+            else if(positionSelect === 'Lainnya (sebutkan)') { alert("Silakan isi posisi yang dilamar"); return; }
+            if(!name || !phone || !finalPosition) { alert("Nama, Nomor HP, dan Posisi wajib diisi!"); return; }
+            let existing = users.find(u => u.phone === phone && !u.isAdmin);
+            if(existing) { 
+                currentUser = existing; 
+                if(!currentUser.testProgress) currentUser.testProgress = {disc:false, tpa:false, dass:false};
+                persistAll(); 
+                document.getElementById('dataDiriContainer').classList.add('hidden'); 
+                document.getElementById('mainDashboard').classList.remove('hidden'); 
+                renderDashboard(); 
+                return; 
+            }
+            let newId = Date.now().toString();
+            let newUser = { 
+                id: newId, 
+                name, birthPlace, birthDate, phone, 
+                position: finalPosition, 
+                isAdmin: false, 
+                testProgress: {disc:false, tpa:false, dass:false}
+            };
+            users.push(newUser); 
+            currentUser = newUser; 
+            persistAll(); 
+            document.getElementById('dataDiriContainer').classList.add('hidden'); 
+            document.getElementById('mainDashboard').classList.remove('hidden'); 
+            renderDashboard();
+        });
+        
+        document.getElementById('applyPosition').addEventListener('change', function() { 
+            document.getElementById('otherPositionDiv').classList.toggle('hidden', this.value !== 'Lainnya (sebutkan)'); 
+        });
+        
+        document.getElementById('cardDisc').addEventListener('click',()=> startTest('disc'));
+        document.getElementById('cardTpa').addEventListener('click',()=> startTest('tpa'));
+        document.getElementById('cardDass').addEventListener('click',()=> startTest('dass'));
+        
+        document.getElementById('exitTestBtn').addEventListener('click',()=>{ 
+            if(confirm("Keluar dari tes? Tes akan dianggap selesai otomatis.")){ 
+                forceSubmitTestDueToTimeout(); 
+            } 
+        });
+        
+        document.getElementById('logoutBtn').addEventListener('click',()=>{ 
+            currentUser = null; 
+            document.getElementById('mainDashboard').classList.add('hidden'); 
+            document.getElementById('dataDiriContainer').classList.remove('hidden'); 
+            document.getElementById('dataDiriForm').reset(); 
+            document.getElementById('otherPositionDiv').classList.add('hidden'); 
+            updateShortcutHint(false);
+        });
+        
+        document.getElementById('gotoAdminBtn')?.addEventListener('click', () => {
+            let pwd = prompt("Masukkan password admin:");
+            if(pwd === 'admin123') {
+                renderAdminDashboard();
+            } else {
+                alert("Password admin salah!");
+            }
+        });
+        
+        document.getElementById('adminLogoutBtn')?.addEventListener('click',()=>{ 
+            document.getElementById('adminDashboardPanel').classList.add('hidden'); 
+            document.getElementById('mainDashboard').classList.remove('hidden'); 
+            renderDashboard(); 
+        });
+        
+        document.getElementById('exportCsvAdminBtn')?.addEventListener('click',exportAdminCSV);
+        document.addEventListener('keydown', handleKeyNavigation);
+        detectDevTools();
+    </script>
+</body>
+</html>
